@@ -1,0 +1,88 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>WAL Snapshot Proof</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="/workbench/view.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> WAL Snapshot Proof</div>
+    <div class="local"><span></span> Loopback workspace</div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow">SQLITE RECOVERY WORKBENCH</p><h1 id="title">WAL Snapshot Proof</h1>
+      <p class="lede">Find the last recoverable SQLite commit.</p></div>
+      <div class="capture"><span class="label">ACTIVE CAPTURE</span><strong id="capture">Awaiting input</strong><span id="geometry">SQLite database + WAL</span></div>
+    </section>
+    <p id="file-entry" class="file-entry">To inspect the torn-tail sample, run <code>node cli.mjs demo --no-open</code> and open the printed loopback URL.</p>
+    <div id="oracle" class="oracle" aria-label="Recovery summary" hidden>
+      <div id="verified-job"><span class="label">VERIFIED SQLITE OUTCOME</span><p id="job"></p><small id="job-name"></small></div>
+      <div><span class="label">RECOVERABLE COMMIT</span><p id="outcome-commit"></p></div>
+      <div id="tail-summary" class="tail-summary"><span class="label" id="tail-label">FIRST REJECTED BYTE</span><p id="tail-byte"></p></div>
+    </div>
+    <section id="intake" class="panel intake" aria-labelledby="intake-title" hidden>
+      <h2 id="intake-title">Load a SQLite capture</h2>
+      <p>Provide a database and its matching write-ahead log to inspect the recoverable commit.</p>
+      <a class="primary" href="#database">Choose or paste files</a>
+      <p id="demo-feedback" role="status"></p>
+    </section>
+    <div class="workspace" id="workspace" hidden>
+      <section class="panel timeline" aria-labelledby="timeline-title">
+        <div class="panel-head"><h2 id="timeline-title" tabindex="-1">WAL evidence</h2><span id="state" class="pill"></span></div>
+        <div class="view-bar">
+          <div class="switch" role="group" aria-label="Evidence map">
+            <button id="frames-view" type="button" aria-pressed="true" disabled>Frame map</button>
+            <button id="pages-view" type="button" aria-pressed="false" disabled>Page map</button>
+          </div>
+          <button id="zoom" type="button" aria-pressed="false" disabled>Zoom in</button>
+        </div>
+        <div class="toolbar">
+          <label class="search"><span class="label">Find frame or page</span><input id="search" type="search" placeholder="e.g. page 2" disabled></label>
+          <select id="filter" aria-label="Filter frames" disabled><option value="all">All frames</option><option value="commit">Commit markers</option><option value="validated">Validated writes</option><option value="pending">Pending writes</option><option value="rejected">Rejected range</option></select>
+        </div>
+        <div class="chart">
+          <p id="empty">Analyze a SQLite capture to map its frames.</p>
+          <svg id="map" role="group" aria-label="Interactive WAL frame map" hidden></svg>
+          <div id="page-map" aria-label="Pages with validated WAL frames" hidden></div>
+        </div>
+        <div class="chart-footer">
+          <div class="legend"><span class="key valid">Validated</span><span class="key commit">Commit</span><span class="key pending">Pending</span><span class="key rejected">Rejected</span></div>
+          <div class="pager"><button id="previous" type="button" aria-label="Previous results" disabled>‹</button><span id="range" role="status"></span><button id="next" type="button" aria-label="Next results" disabled>›</button></div>
+          <a class="inspect-link" id="inspect-link" href="#detail-title" hidden>Inspect selected bytes ↓</a>
+        </div>
+      </section>
+      <aside class="panel inspector" aria-labelledby="inspector-title">
+        <div class="panel-head"><div><span class="label">RECOVERY DECISION</span><h2 id="inspector-title">Snapshot inspector</h2></div></div>
+        <dl class="facts">
+          <div><dt>Selected commit</dt><dd id="commit">—</dd></div>
+          <div><dt>Validated prefix</dt><dd id="prefix">—</dd></div>
+          <div><dt>Capture evidence</dt><dd id="evidence">—</dd></div>
+          <div><dt>First rejected bytes</dt><dd id="rejection">—</dd></div>
+        </dl>
+        <div class="selection">
+          <span class="label">BYTE INSPECTOR</span>
+          <div aria-live="polite"><h3 id="detail-title" tabindex="-1">Select a frame</h3><p id="detail">Inspect its page, transaction status, and exact byte range.</p>
+          <p id="source-range" hidden></p><p id="byte-range" hidden></p></div><pre id="hex" hidden></pre>
+        </div>
+        <details id="provenance" class="provenance" hidden><summary>Capture fingerprint</summary><code id="digest"></code></details>
+      </aside>
+    </div>
+    <section class="panel sandbox" aria-labelledby="sandbox-title">
+      <div class="panel-head"><div><span class="label">LOCAL INPUT</span><h2 id="sandbox-title">Try your own input</h2><p>Choose a SQLite database and its matching WAL, or paste each file as hex. Analysis runs in this browser.</p></div></div>
+      <form id="input">
+        <div class="sources">
+          <div class="file"><label for="database">SQLite database</label><input type="file" id="database"><textarea id="database-hex" rows="2" aria-label="Database hex" placeholder="Or paste database hex"></textarea></div>
+          <div class="file"><label for="wal">Write-ahead log</label><input type="file" id="wal"><textarea id="wal-hex" rows="2" aria-label="WAL hex" placeholder="Or paste WAL hex"></textarea></div>
+        </div>
+        <div class="actions"><button type="submit">Analyze capture <span aria-hidden="true">↗</span></button><button id="cancel" type="button" hidden>Cancel</button><output id="feedback" role="status"></output></div>
+      </form>
+    </section>
+  </main>
+  <footer><span>WAL Snapshot Proof</span><span>SQLite format 3 / evidence-led reconstruction</span></footer>
+</body>
+</html>

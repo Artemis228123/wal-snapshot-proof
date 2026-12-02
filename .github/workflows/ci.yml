@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run test suite (includes node:sqlite PRAGMA integrity_check oracle)
+        run: npm test
+      - name: Run read-only benchmark
+        run: npm run benchmark
+      - name: Smoke-test packed CLI outside checkout
+        shell: bash
+        run: |
+          TARBALL="$(pwd)/$(npm pack --silent)"
+          INSTALL_DIR="$(mktemp -d)"
+          WORK_DIR="$(mktemp -d)"
+          trap 'rm -rf "$INSTALL_DIR" "$WORK_DIR" "$TARBALL"' EXIT
+          npm --prefix "$INSTALL_DIR" install --no-audit --no-fund "$TARBALL"
+          PKG="$INSTALL_DIR/node_modules/wal-snapshot-proof"
+          cd "$WORK_DIR"
+          OUT="$("$INSTALL_DIR/node_modules/.bin/wal-snapshot-proof" inspect \
+            --database "$PKG/src/node/capture/database.bin" \
+            --wal "$PKG/src/node/capture/wal.bin" \
+            --json)"
+          printf '%s' "$OUT" | node -e "
+            const d = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+            const lastCommit = d.scan?.commits?.at(-1)?.frameNumber;
+            const f7 = d.scan?.frames?.find(f => f.frameNumber === 7);
+            const f9 = d.scan?.frames?.find(f => f.frameNumber === 9);
+            if (lastCommit !== 8 || d.scan.validEnd !== 9464 || f7?.pageNumber !== 2 || f9?.databaseSize !== 0 || d.scan.diagnostic?.code !== 'SHORT_READ') {
+              console.error('Unexpected inspect payload:', { lastCommit, validEnd: d.scan?.validEnd, diag: d.scan?.diagnostic });
+              process.exit(1);
+            }
+          "

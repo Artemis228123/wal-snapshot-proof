@@ -1,0 +1,80 @@
+{
+  "sqliteVersion": "3.53.3",
+  "pageSize": 4096,
+  "databaseBytes": 1060864,
+  "databaseSha256": "cd63ad48d5a34737e2274dd05aa9bc2cd1bcf6ded4d15b7c9340c0ee0ee4c50c",
+  "walBytes": 2130072,
+  "walSha256": "0a5fa6d96bac2b7b22d06342ce717beda7eea21073b72cccd20bf6bbcba85df5",
+  "cases": {
+    "clean": {
+      "walBytes": 1054752,
+      "commitFrameNumber": 256,
+      "imageSha256": "91e1724ddc841b2f6a14885efcff0c8001c79b75f11352b258fd56e95b7333de",
+      "outputBytes": 1060864,
+      "reference": {
+        "integrity": [
+          "ok"
+        ],
+        "rows": 256,
+        "rowSha256": "58a685958b8b2d6224fe640cdbcf2fdb42f27596f8f70b23d86e47ae50cc75d4",
+        "job": {
+          "id": 42,
+          "name": "rebuild-index",
+          "state": "running",
+          "attempts": 1
+        }
+      }
+    },
+    "replaced": {
+      "walBytes": 2109472,
+      "commitFrameNumber": 512,
+      "imageSha256": "39d940cbc28a39c2ac7f9978c1295aed51b1b675566c0a29e0af506aaea9c539",
+      "outputBytes": 1060864,
+      "reference": {
+        "integrity": [
+          "ok"
+        ],
+        "rows": 256,
+        "rowSha256": "37dc53e943bc32d52ab351028745be502029de2a989ff10fe3e3a10c52950e90",
+        "job": {
+          "id": 42,
+          "name": "rebuild-index",
+          "state": "completed",
+          "attempts": 2
+        }
+      }
+    },
+    "truncated": {
+      "walBytes": 2130072,
+      "commitFrameNumber": 517,
+      "imageSha256": "907e30d6a01a0ca4e136fb78097e84c97f67c34d77d951b72a76da1da2327d1c",
+      "outputBytes": 274432,
+      "reference": {
+        "integrity": [
+          "ok"
+        ],
+        "rows": 64,
+        "rowSha256": "b9b8794bfcbcc2ff0aa569026415e2b46914b1c4fa7c823d0c2e5426934c0648",
+        "job": {
+          "id": 42,
+          "name": "rebuild-index",
+          "state": "completed",
+          "attempts": 2
+        }
+      }
+    }
+  },
+  "demoReference": {
+    "integrity": [
+      "ok"
+    ],
+    "rows": 3,
+    "rowSha256": "d3e88c60f4d6a23a019b2e89097ea0f67dace4f68b38934b7af6af98f3d38ba1",
+    "job": {
+      "id": 42,
+      "name": "rebuild-index",
+      "state": "completed",
+      "attempts": 2
+    }
+  }
+}

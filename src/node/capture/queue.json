@@ -1,0 +1,15 @@
+{
+  "manifest": {
+    "version": 1,
+    "databaseSha256": "bcdccec0b241d9b02bedce5dbc8c902a86c6beae131e64614c968b10938326e1",
+    "walSha256": "054e233c931077f71d17c31408ac86afed868bcc58b27665073c028168adaaf5",
+    "baselineCaptureMethod": "Copied the closed transaction baseline before the first WAL write with auto-checkpoint disabled."
+  },
+  "job": {
+    "id": 42,
+    "name": "rebuild-index",
+    "state": "completed",
+    "attempts": 2
+  },
+  "commitFrameNumber": 8
+}

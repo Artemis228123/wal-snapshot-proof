@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>WAL Snapshot Proof</title>
+  <link rel="stylesheet" href="./workbench.css">
+  <script type="module" src="./workbench.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">Skip to frame timeline</a>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>WAL / SNAPSHOT PROOF</div>
+    <button id="theme" class="quiet" type="button" aria-pressed="false">Dark theme</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="kicker">SQLite capture workbench</p>
+        <h1>From WAL to snapshot<span>.</span></h1>
+        <p class="intro-copy">Trace a committed SQLite image back to the pages and bytes that built it.</p>
+      </div>
+      <button type="button" id="demo" class="action">Load queue demo <span aria-hidden="true">↗</span></button>
+    </div>
+    <section id="drop" class="intake" aria-labelledby="intake-title">
+      <div>
+        <h2 id="intake-title">Try your own input</h2>
+        <p>Drop or paste both files here, or choose them individually. Analysis stays on this device.</p>
+      </div>
+      <div class="pickers">
+        <label class="file-picker">Database file<input id="database" type="file" aria-label="Database file"></label>
+        <label class="file-picker">WAL file<input id="wal" type="file" aria-label="WAL file"></label>
+      </div>
+      <div class="intake-actions">
+        <label class="attest"><input id="attest" type="checkbox"> I confirm this is a stable, matched pair</label>
+        <button type="button" id="analyze" disabled>Analyze pair</button>
+        <button type="button" id="cancel" hidden>Cancel operation</button>
+      </div>
+      <p class="capture-name" id="capture-name"></p>
+      <p class="status" id="status" role="status">Loading the queue demo…</p>
+    </section>
+    <div class="workbench">
+      <section class="panel timeline" id="timeline" tabindex="-1" aria-labelledby="timeline-title">
+        <header class="panel-head">
+          <div><p class="kicker">Write order</p><h2 id="timeline-title">Frame timeline</h2></div>
+          <div class="timeline-controls">
+            <label for="filter">Commit filter</label><select id="filter"><option value="all">All frames</option></select>
+            <label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="3" value="2">
+          </div>
+        </header>
+        <div class="legend"><span><i></i> Frame</span><span><i class="marker"></i> Commit marker</span><span><i class="pending"></i> Pending write</span></div>
+        <div class="stage" id="stage" role="group" aria-label="WAL frames in physical order">
+          <div id="track" class="track"></div>
+        </div>
+        <div class="track-footer">
+          <span id="frame-range"></span><a class="mobile-link" href="#inspector-title">Inspect bytes ↓</a>
+          <div class="pager"><button id="frames-back" type="button" aria-label="Previous frames">←</button><button id="frames-next" type="button" aria-label="Next frames">→</button></div>
+        </div>
+        <button id="fault" type="button" hidden></button>
+      </section>
+      <section class="panel pages" aria-labelledby="pages-title">
+        <header class="panel-head">
+          <div><p class="kicker">Page provenance</p><h2 id="pages-title">Page map</h2></div>
+          <label class="search" for="search">Find page<input id="search" type="search" inputmode="numeric" placeholder="Page number"></label>
+        </header>
+        <div class="page-summary">
+          <label for="boundary">Snapshot boundary</label><select id="boundary"></select>
+          <span id="page-count"></span>
+        </div>
+        <div id="page-grid" class="page-grid" role="group" aria-label="Page revisions"></div>
+        <div class="track-footer">
+          <span id="page-range"></span><a class="mobile-link" href="#inspector-title">Inspect bytes ↓</a>
+          <div class="pager"><button id="pages-back" type="button" aria-label="Previous pages">←</button><button id="pages-next" type="button" aria-label="Next pages">→</button></div>
+        </div>
+      </section>
+      <aside class="panel inspector" aria-labelledby="inspector-title">
+        <header class="panel-head">
+          <div><p class="kicker">Source evidence</p><h2 id="inspector-title" tabindex="-1">Byte inspector</h2></div>
+          <a href="#timeline" class="back-link">↑ Timeline</a>
+        </header>
+        <div id="selection-label" class="selection-label" aria-live="polite">Select a frame or page.</div>
+        <div class="inspector-controls">
+          <button id="payload" type="button" aria-pressed="true" disabled>Payload</button><button id="header" type="button" aria-pressed="false" disabled>Frame header</button>
+        </div>
+        <div class="hex-area" tabindex="0" role="region" aria-label="Hex bytes and source offsets">
+          <p class="hex-label">OFFSET <span>HEXADECIMAL / ASCII</span></p>
+          <pre id="bytes">Waiting for a selection.</pre>
+        </div>
+        <div class="track-footer"><span id="byte-range"></span><div class="pager"><button id="bytes-back" type="button" aria-label="Previous bytes">←</button><button id="bytes-next" type="button" aria-label="Next bytes">→</button></div></div>
+        <section class="evidence" aria-labelledby="evidence-title">
+          <h3 id="evidence-title">Snapshot evidence</h3>
+          <p id="evidence-level"></p>
+          <div id="outcome" hidden></div>
+          <p id="export-reason"></p>
+          <button id="download" type="button" class="action" aria-describedby="export-reason" disabled>Download snapshot <span aria-hidden="true">↓</span></button>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="colophon">SQLite database + write-ahead log <span>Local byte analysis</span></footer>
+</body>
+</html>

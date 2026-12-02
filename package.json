@@ -1,0 +1,41 @@
+{
+  "name": "wal-snapshot-proof",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reconstruct the latest committed SQLite snapshot from an offline database and write-ahead log while recording exact input byte provenance for every output page.",
+  "license": "MIT",
+  "homepage": "https://github.com/Artemis228123/wal-snapshot-proof#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Artemis228123/wal-snapshot-proof.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Artemis228123/wal-snapshot-proof/issues"
+  },
+  "keywords": [
+    "sqlite",
+    "wal",
+    "recovery",
+    "forensics",
+    "storage-engine",
+    "provenance"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "wal-snapshot-proof": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "bin/",
+    "src/",
+    "fixtures/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "benchmark": "node --permission --allow-fs-read=. benchmark.mjs"
+  }
+}
